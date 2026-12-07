@@ -14,6 +14,8 @@ function canCancel(booking, now = new Date()) {
 
 async function onCancel(booking) {
   error.textContent = '';
+  const ok = window.confirm(`Cancel your booking of room ${booking.roomId} on ${fmt(booking.start)}? Your credits will be refunded.`);
+  if (!ok) return;
   try {
     await cancelBooking(booking.id);
     await render();
