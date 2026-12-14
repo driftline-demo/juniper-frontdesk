@@ -12,3 +12,4 @@ async function request(method, path, body) {
 }
 
 export const listBookings = () => request('GET', '/bookings');
+export const cancelBooking = (id) => request('DELETE', `/bookings/${id}`);
